@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazing Lashes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        
+        /* Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px 40px;
+            z-index: 1000;
+            transition: background-color 0.4s;
+        }
+        
+        header.scrolled {
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: white;
+            letter-spacing: 2px;
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #f39c12;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 20px;
+            }
+            .logo {
+                font-size: 1.6rem;
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                        url('https://media.istockphoto.com/id/1294601786/photo/beautiful-face-of-young-woman-with-red-lipstick-portrait-of-a-stunning-sexy-girl-looks-at.jpg?s=612x612&w=is&k=20&c=f2vaO66GzRKEOykCtFoUSAVaWVf06lWTaMLvs-30_W0=');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .hero p {
+            font-size: 1.6rem;
+            margin-bottom: 50px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .btn {
+            background-color: #f39c12;
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: #e67e22;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(243, 156, 18, 0.4);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 120px 40px 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 80px;
+            background-color: #fff;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            max-width: 550px;
+        }
+        
+        .about-text h2 {
+            color: #f39c12;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+        
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .about-text p {
+            font-size: 1.15rem;
+            color: #666;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* Services Section (New) */
+        .services {
+            padding: 120px 40px;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        
+        .services h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: #333;
+        }
+        
+        .services-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-item {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .service-item img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .service-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #f39c12;
+        }
+        
+        /* Contact Section (New) */
+        .contact {
+            padding: 120px 40px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://cdn.shopify.com/s/files/1/1835/4821/files/AdobeStock_303194692_480x480.jpg?v=1634763473');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .contact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 40px;
+        }
+        
+        .contact p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .hero p {
+                font-size: 1.3rem;
+            }
+            .about {
+                flex-direction: column;
+                text-align: center;
+                padding: 80px 20px;
+            }
+            .about-text h3 {
+                font-size: 2.5rem;
+            }
+            header {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header id="header">
+        <nav>
+            <div class="logo">Amazing Lashes</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>WELCOME TO<br>AMAZING LASHES!</h1>
+            <p>Semi-Permanent Eyelash Extensions are Natural Looking</p>
+            <a href="#contact"><button class="btn">CONTACT US</button></a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-text">
+            <h2>AMAZING LASHES</h2>
+            <h3>About Us</h3>
+            <p>Learn perfect technique for flawless application in a small group training. We will share the training secret with you. Knowledge and confidence to become a successful Amazing Lashes Certified Specialist. If you ever have concerns after attending a training event, we are always here to support you. Feel free to contact our Specialist Support to answer any questions. Help you through any difficult situation or suggest product solutions. Once you have reached the level of excellence required, you can contact us to complete your certification.</p>
+            <a href="#contact"><button class="btn">JOIN US</button></a>
+        </div>
+        <div class="about-image">
+            <img src="https://thumbs.dreamstime.com/b/beautiful-woman-blue-eye-long-lashes-false-extremely-36108865.jpg" alt="Perfect eyelash extensions close-up">
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-item">
+                <img src="https://i.ytimg.com/vi/Cwy7LBGqOWU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBHhcGJnvTHEKenQJz6RZxjOWX95A" alt="Eyelash extension procedure">
+                <h3>Classic Extensions</h3>
+                <p>Natural and elegant look with one extension per natural lash.</p>
+            </div>
+            <div class="service-item">
+                <img src="https://cameocollege.com/wp-content/uploads/2025/03/eyelash-extension-procedure-close-up-view-of-beau-2022-01-13-21-16-39-utc-scaled.jpg" alt="Volume eyelash extensions">
+                <h3>Volume Extensions</h3>
+                <p>Fuller, dramatic lashes with multiple extensions per natural lash.</p>
+            </div>
+            <div class="service-item">
+                <img src="https://cdn.shopify.com/s/files/1/1955/0581/files/beauty-salon_600x600.jpg?v=1627679901" alt="Lash salon interior">
+                <h3>Training & Certification</h3>
+                <p>Professional training to become a certified lash specialist.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>Get in touch for appointments, consultations, or to join our training program. We're here to help you achieve amazing lashes!</p>
+        <button class="btn">BOOK NOW</button>
+    </section>
+
+    <script>
+        // Simple script to change header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
